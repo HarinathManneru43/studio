@@ -1,55 +1,19 @@
 'use client';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Car } from 'lucide-react';
-
-const data = [
-  { name: 'I-95', traffic: 80 },
-  { name: 'US-1', traffic: 65 },
-  { name: 'Main St', traffic: 45 },
-  { name: 'Elm St', traffic: 30 },
-];
 
 export function TrafficCard() {
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-medium">Live Traffic</CardTitle>
-        <Car className="w-6 h-6 text-accent" />
+        <CardTitle className="text-base font-medium">Live Traffic</CardTitle>
+        <Car className="w-5 h-5 text-primary" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">Heavy Congestion</div>
+        <div className="text-4xl font-bold">Heavy</div>
         <p className="text-xs text-muted-foreground">
-          Delays expected on major routes
+          Delays on major routes
         </p>
-        <div className="h-[120px] mt-4">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={data}
-              margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
-            >
-              <XAxis
-                dataKey="name"
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                tickFormatter={(value) => `${value}%`}
-              />
-              <Bar
-                dataKey="traffic"
-                fill="hsl(var(--primary))"
-                radius={[4, 4, 0, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
       </CardContent>
     </Card>
   );

@@ -8,7 +8,7 @@ export function DrivingScoreCard() {
         <Card className="h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-medium">Driving Score</CardTitle>
-                <Award className="w-6 h-6 text-accent" />
+                <Award className="w-6 h-6 text-primary" />
             </CardHeader>
             <CardContent>
                 <div className="text-5xl font-bold text-primary">{score}<span className="text-2xl text-muted-foreground">/100</span></div>

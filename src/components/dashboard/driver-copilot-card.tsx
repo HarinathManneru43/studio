@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Bot, User, Send, Loader2, Sparkles } from 'lucide-react';
+import { Bot, User, Send, Loader2 } from 'lucide-react';
 
 import {
   Card,
@@ -13,7 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -24,7 +23,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { generateDrivingAdvice, type GenerateDrivingAdviceOutput } from '@/ai/flows/generate-driving-advice';
 import { suggestOptimalRoute } from '@/ai/flows/suggest-optimal-route';
 import { ScrollArea } from '../ui/scroll-area';
 
@@ -41,12 +39,6 @@ type ChatMessage = {
 };
 
 export function AIAssistantCard() {
-  const [advice, setAdvice] = useState<GenerateDrivingAdviceOutput | null>(
-    null
-  );
-  const [adviceLoading, setAdviceLoading] = useState(false);
-  const [adviceError, setAdviceError] = useState<string | null>(null);
-
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
@@ -59,26 +51,6 @@ export function AIAssistantCard() {
     },
   });
 
-  const handleGenerateAdvice = async () => {
-    setAdviceLoading(true);
-    setAdviceError(null);
-    setAdvice(null);
-    try {
-      const result = await generateDrivingAdvice({
-        roadConditions: 'wet',
-        weatherConditions: 'rainy',
-        trafficConditions: 'moderate',
-        driverStatus: 'alert'
-      });
-      setAdvice(result);
-    } catch (error) {
-      setAdviceError('Failed to generate advice. Please try again.');
-      console.error(error);
-    } finally {
-      setAdviceLoading(false);
-    }
-  };
-
   const handleSuggestRoute: SubmitHandler<RouteFormValues> = async (data) => {
     setRouteLoading(true);
     setRouteError(null);
@@ -88,16 +60,17 @@ export function AIAssistantCard() {
       message: `From: ${data.currentLocation}, To: ${data.destination}`,
     };
     setChatHistory((prev) => [...prev, userMessage]);
-    routeForm.reset();
+    
 
     try {
       const result = await suggestOptimalRoute({
         currentLocation: data.currentLocation,
         destination: data.destination,
-        celestialPhenomena: 'heavy rain', // This is a placeholder, as the model expects it.
-        shipStatus: 'Good', // This is a placeholder
-        missionObjective: 'Reach destination safely' // This is a placeholder
+        trafficConditions: 'moderate',
+        weatherConditions: 'clear',
+        missionObjective: 'Reach destination quickly and safely'
       });
+      routeForm.reset({currentLocation: data.currentLocation, destination: ''});
 
       const botMessage: ChatMessage = {
         sender: 'bot',
@@ -131,29 +104,23 @@ export function AIAssistantCard() {
           <CardTitle className="text-lg font-medium">
             AI Co-pilot
           </CardTitle>
-          <Bot className="w-6 h-6 text-accent" />
+          <Bot className="w-6 h-6 text-primary" />
         </div>
-        <CardDescription className="flex items-center gap-2 pt-1">
-          <User className="w-4 h-4" />
-          <span>
-            Driver Status:{' '}
-            <span className="font-semibold text-primary">Ready for Command</span>
-          </span>
+        <CardDescription>
+          Your personal assistant for navigation and driving advice.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col">
-        <Tabs defaultValue="route" className="flex-grow flex flex-col">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="route">Navigation Chat</TabsTrigger>
-            <TabsTrigger value="advice">Driving Advice</TabsTrigger>
-          </TabsList>
-
-          <TabsContent
-            value="route"
-            className="flex-grow flex flex-col mt-4"
-          >
-            <ScrollArea className="flex-grow h-64 pr-4">
+        <div className="flex-grow flex flex-col">
+            <ScrollArea className="flex-grow h-72 pr-4">
               <div className="space-y-4">
+                 {chatHistory.length === 0 && (
+                  <div className="flex items-center justify-center h-full">
+                    <p className="text-muted-foreground">
+                      Enter a location and destination to start navigation.
+                    </p>
+                  </div>
+                )}
                 {chatHistory.map((chat, index) => (
                   <div
                     key={index}
@@ -162,10 +129,10 @@ export function AIAssistantCard() {
                     }`}
                   >
                     {chat.sender === 'bot' && (
-                      <Bot className="w-6 h-6 text-accent flex-shrink-0" />
+                      <Bot className="w-6 h-6 text-primary flex-shrink-0" />
                     )}
                     <div
-                      className={`rounded-lg px-4 py-2 text-sm ${
+                      className={`rounded-lg px-4 py-2 text-sm max-w-sm ${
                         chat.sender === 'user'
                           ? 'bg-primary text-primary-foreground'
                           : 'bg-muted'
@@ -180,7 +147,7 @@ export function AIAssistantCard() {
                 ))}
                 {routeLoading && (
                   <div className="flex items-start gap-3">
-                     <Bot className="w-6 h-6 text-accent flex-shrink-0" />
+                     <Bot className="w-6 h-6 text-primary flex-shrink-0" />
                      <div className='rounded-lg px-4 py-2 text-sm bg-muted'>
                         <Loader2 className="h-4 w-4 animate-spin" />
                      </div>
@@ -197,95 +164,57 @@ export function AIAssistantCard() {
              <Form {...routeForm}>
               <form
                 onSubmit={routeForm.handleSubmit(handleSuggestRoute)}
-                className="mt-4 space-y-4"
+                className="mt-4 pt-4 border-t"
               >
-                <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
-                <FormField
-                  control={routeForm.control}
-                  name="currentLocation"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          placeholder="Current Location"
-                          {...field}
-                          className="bg-muted"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={routeForm.control}
-                  name="destination"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          placeholder="Destination"
-                          {...field}
-                          className="bg-muted"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className='grid grid-cols-1 sm:grid-cols-12 gap-2'>
+                  <div className="sm:col-span-5">
+                    <FormField
+                      control={routeForm.control}
+                      name="currentLocation"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              placeholder="Current Location"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <div className="sm:col-span-5">
+                    <FormField
+                      control={routeForm.control}
+                      name="destination"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <Input
+                              placeholder="Destination"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <Button type="submit" className="w-full" disabled={routeLoading}>
+                      {routeLoading ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4" />
+                      )}
+                       <span className="sr-only">Find Route</span>
+                    </Button>
+                  </div>
                 </div>
-                <Button type="submit" className="w-full" disabled={routeLoading}>
-                  {routeLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Calculating Route...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      Find Route
-                    </>
-                  )}
-                </Button>
               </form>
             </Form>
-          </TabsContent>
-
-          <TabsContent
-            value="advice"
-            className="flex-grow flex flex-col mt-4"
-          >
-            <div className="space-y-4 text-center flex-grow flex flex-col justify-center">
-              <p className="text-sm text-muted-foreground">
-                Get AI-powered driving advice based on current conditions.
-              </p>
-              <Button onClick={handleGenerateAdvice} disabled={adviceLoading}>
-                {adviceLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing Data...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    Generate Advice
-                  </>
-                )}
-              </Button>
-              {adviceError && (
-                <Alert variant="destructive" className="text-left">
-                  <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{adviceError}</AlertDescription>
-                </Alert>
-              )}
-              {advice && (
-                <Alert className="text-left">
-                  <AlertTitle>Driving Advice</AlertTitle>
-                  <AlertDescription>{advice.advice}</AlertDescription>
-                </Alert>
-              )}
-            </div>
-          </TabsContent>
-        </Tabs>
+        </div>
       </CardContent>
     </Card>
   );

@@ -5,26 +5,26 @@ export function WeatherCard() {
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-medium">Weather</CardTitle>
-        <Sun className="w-6 h-6 text-accent" />
+        <CardTitle className="text-base font-medium">Weather</CardTitle>
+        <Sun className="w-5 h-5 text-primary" />
       </CardHeader>
       <CardContent>
-        <div className="text-5xl font-bold">72°F</div>
+        <div className="text-4xl font-bold">72°F</div>
         <p className="text-xs text-muted-foreground">
-          Partly cloudy in New York, NY
+          Partly cloudy
         </p>
-        <div className="mt-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm">
-              <Wind className="w-4 h-4 text-muted-foreground" />
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2">
+              <Wind className="w-3 h-3 text-muted-foreground" />
               <span>Wind</span>
             </div>
             <span className="font-medium">10 mph</span>
           </div>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm">
-              <CloudRain className="w-4 h-4 text-muted-foreground" />
-              <span>Precipitation</span>
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2">
+              <CloudRain className="w-3 h-3 text-muted-foreground" />
+              <span>Precip.</span>
             </div>
             <span className="font-medium">20%</span>
           </div>
