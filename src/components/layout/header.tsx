@@ -1,4 +1,4 @@
-import { Settings, Orbit } from 'lucide-react';
+import { Settings, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 
@@ -8,8 +8,8 @@ export function Header() {
       <div className="flex h-16 items-center px-4 max-w-7xl mx-auto">
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Orbit className="h-6 w-6 text-primary" />
-            <span className="font-bold inline-block">Stellar Navigator</span>
+            <Shield className="h-6 w-6 text-primary" />
+            <span className="font-bold inline-block">Driver Co-pilot</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end">

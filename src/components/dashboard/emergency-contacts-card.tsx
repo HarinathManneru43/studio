@@ -2,22 +2,22 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Phone, ShieldAlert } from 'lucide-react';
 
 const emergencyContacts = [
-  { name: 'Galactic Rescue Fleet', number: 'GR-911' },
-  { name: 'Starship Repair Guild', number: '1-800-FIX-SHIP' },
-  { name: 'Interstellar Patrol', number: 'IP-001' },
-  { name: 'Local System Authority', number: 'LSA-311' },
+  { name: 'Roadside Assistance', number: '1-800-AAA-HELP' },
+  { name: 'Accident Support', number: '1-800-277-4786' },
+  { name: 'Emergency Services', number: '911' },
+  { name: 'Family Contact', number: '1-800-555-1234' },
 ];
 
 export function EmergencyContactsCard() {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-medium">Distress Signals</CardTitle>
+        <CardTitle className="text-lg font-medium">Emergency Contacts</CardTitle>
         <ShieldAlert className="w-6 h-6 text-destructive" />
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground mb-4">
-          Quick access to emergency frequencies for cosmic relief.
+          Quick access to emergency numbers for accident relief.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {emergencyContacts.map((contact) => (

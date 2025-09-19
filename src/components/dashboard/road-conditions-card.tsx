@@ -1,26 +1,26 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, Biohazard, Satellite } from 'lucide-react';
+import { AlertTriangle, Construction, TrafficCone } from 'lucide-react';
 
 export function RoadConditionsCard() {
   const conditions = [
     {
-      icon: <Biohazard className="w-5 h-5 text-destructive" />,
-      text: 'Asteroid field detected in Sector 7-G',
-    },
-    {
-      icon: <Satellite className="w-5 h-5 text-accent" />,
-      text: 'Trade lane established to Kepler-186f',
-    },
-    {
       icon: <AlertTriangle className="w-5 h-5 text-yellow-400" />,
-      text: 'Solar flare warning for the Alpha Centauri system',
+      text: 'Wet roads reported on I-95 North',
+    },
+    {
+      icon: <Construction className="w-5 h-5 text-accent" />,
+      text: 'Construction on Elm Street until 5 PM',
+    },
+    {
+      icon: <TrafficCone className="w-5 h-5 text-destructive" />,
+      text: 'Accident on Main Street, expect delays',
     },
   ];
 
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-medium">Sector Conditions</CardTitle>
+        <CardTitle className="text-lg font-medium">Road Conditions</CardTitle>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -33,12 +33,8 @@ export function RoadConditionsCard() {
           strokeLinejoin="round"
           className="h-6 w-6 text-accent"
         >
-          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z" />
-           <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
-           <path d="M12 12v4" />
-           <path d="M12 22v-4" />
-           <path d="m17 17-2-2" />
-           <path d="M7 7l2 2" />
+          <path d="M5.5 14.5A3.5 3.5 0 0 1 9 11h6a3.5 3.5 0 0 1 0 7h-6a3.5 3.5 0 0 1-3.5-3.5V5" />
+          <path d="M5.5 5V3.5A1.5 1.5 0 0 1 7 2h1" />
         </svg>
       </CardHeader>
       <CardContent>

@@ -2,22 +2,22 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShieldCheck, ToyBrick, BatteryCharging, CircleDotDashed } from 'lucide-react';
 
 const healthMetrics = [
-    { name: 'Warp Core Status', value: 'Stable', icon: <ToyBrick className="w-6 h-6 text-primary" />, status: 'text-green-400' },
-    { name: 'Shield Integrity', value: '100%', icon: <ShieldCheck className="w-6 h-6 text-primary" />, status: 'text-green-400' },
-    { name: 'Life Support', value: 'Optimal', icon: <CircleDotDashed className="w-6 h-6 text-primary" />, status: 'text-green-400' },
-    { name: 'Fusion Battery', value: '98.7%', icon: <BatteryCharging className="w-6 h-6 text-primary" />, status: 'text-green-400' },
+    { name: 'Engine Status', value: 'Optimal', icon: <ToyBrick className="w-6 h-6 text-primary" />, status: 'text-green-400' },
+    { name: 'Tire Pressure', value: 'Normal', icon: <CircleDotDashed className="w-6 h-6 text-primary" />, status: 'text-green-400' },
+    { name: 'Oil Level', value: 'Good', icon: <ShieldCheck className="w-6 h-6 text-primary" />, status: 'text-green-400' },
+    { name: 'Battery Voltage', value: '12.6V', icon: <BatteryCharging className="w-6 h-6 text-primary" />, status: 'text-green-400' },
 ];
 
 export function VehicleHealthCard() {
     return (
         <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-medium">Starship Health</CardTitle>
+                <CardTitle className="text-lg font-medium">Vehicle Health</CardTitle>
                 <ShieldCheck className="w-6 h-6 text-accent" />
             </CardHeader>
             <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                    Real-time diagnostics of your vessel's core systems.
+                    Real-time diagnostics of your vehicle's core systems.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                     {healthMetrics.map((metric) => (

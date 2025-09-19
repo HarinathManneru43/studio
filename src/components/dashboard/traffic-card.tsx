@@ -1,26 +1,26 @@
 'use client';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Rocket } from 'lucide-react';
+import { Car } from 'lucide-react';
 
 const data = [
-  { name: 'Orion Spur', traffic: 45 },
-  { name: 'Sagittarius Arm', traffic: 60 },
-  { name: 'Perseus Arm', traffic: 80 },
-  { name: 'Sol-Kepler Route', traffic: 25 },
+  { name: 'I-95', traffic: 80 },
+  { name: 'US-1', traffic: 65 },
+  { name: 'Main St', traffic: 45 },
+  { name: 'Elm St', traffic: 30 },
 ];
 
 export function TrafficCard() {
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-lg font-medium">Hyperspace Lanes</CardTitle>
-        <Rocket className="w-6 h-6 text-accent" />
+        <CardTitle className="text-lg font-medium">Live Traffic</CardTitle>
+        <Car className="w-6 h-6 text-accent" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-bold">Moderate Congestion</div>
+        <div className="text-2xl font-bold">Heavy Congestion</div>
         <p className="text-xs text-muted-foreground">
-          Minor delays in major spiral arms
+          Delays expected on major routes
         </p>
         <div className="h-[120px] mt-4">
           <ResponsiveContainer width="100%" height="100%">

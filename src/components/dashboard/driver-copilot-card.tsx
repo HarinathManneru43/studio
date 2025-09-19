@@ -24,11 +24,11 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { generatePlanetFact, type GeneratePlanetFactOutput } from '@/ai/flows/generate-planet-facts';
+import { generateDrivingAdvice, type GenerateDrivingAdviceOutput } from '@/ai/flows/generate-driving-advice';
 import { suggestOptimalRoute } from '@/ai/flows/suggest-optimal-route';
 import { ScrollArea } from '../ui/scroll-area';
 
-// --- Form Schema for Interstellar Route ---
+// --- Form Schema for Find Route ---
 const routeFormSchema = z.object({
   currentLocation: z.string().min(3, 'Current location is required.'),
   destination: z.string().min(3, 'Destination is required.'),
@@ -41,11 +41,11 @@ type ChatMessage = {
 };
 
 export function AIAssistantCard() {
-  const [fact, setFact] = useState<GeneratePlanetFactOutput | null>(
+  const [advice, setAdvice] = useState<GenerateDrivingAdviceOutput | null>(
     null
   );
-  const [factLoading, setFactLoading] = useState(false);
-  const [factError, setFactError] = useState<string | null>(null);
+  const [adviceLoading, setAdviceLoading] = useState(false);
+  const [adviceError, setAdviceError] = useState<string | null>(null);
 
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
@@ -54,25 +54,28 @@ export function AIAssistantCard() {
   const routeForm = useForm<RouteFormValues>({
     resolver: zodResolver(routeFormSchema),
     defaultValues: {
-      currentLocation: 'Solar System',
+      currentLocation: 'New York, NY',
       destination: '',
     },
   });
 
-  const handleGenerateFact = async () => {
-    setFactLoading(true);
-    setFactError(null);
-    setFact(null);
+  const handleGenerateAdvice = async () => {
+    setAdviceLoading(true);
+    setAdviceError(null);
+    setAdvice(null);
     try {
-      const result = await generatePlanetFact({
-        planetName: 'Jupiter',
+      const result = await generateDrivingAdvice({
+        roadConditions: 'wet',
+        weatherConditions: 'rainy',
+        trafficConditions: 'moderate',
+        driverStatus: 'alert'
       });
-      setFact(result);
+      setAdvice(result);
     } catch (error) {
-      setFactError('Failed to generate fact. Please try again.');
+      setAdviceError('Failed to generate advice. Please try again.');
       console.error(error);
     } finally {
-      setFactLoading(false);
+      setAdviceLoading(false);
     }
   };
 
@@ -89,10 +92,11 @@ export function AIAssistantCard() {
 
     try {
       const result = await suggestOptimalRoute({
-        ...data,
-        celestialPhenomena: 'Solar flare activity near Alpha Centauri',
-        shipStatus: 'All systems nominal, 95% fuel',
-        missionObjective: 'Exploration',
+        currentLocation: data.currentLocation,
+        destination: data.destination,
+        celestialPhenomena: 'heavy rain', // This is a placeholder, as the model expects it.
+        shipStatus: 'Good', // This is a placeholder
+        missionObjective: 'Reach destination safely' // This is a placeholder
       });
 
       const botMessage: ChatMessage = {
@@ -125,14 +129,14 @@ export function AIAssistantCard() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-medium">
-            AI Assistant
+            AI Co-pilot
           </CardTitle>
           <Bot className="w-6 h-6 text-accent" />
         </div>
         <CardDescription className="flex items-center gap-2 pt-1">
           <User className="w-4 h-4" />
           <span>
-            Pilot Status:{' '}
+            Driver Status:{' '}
             <span className="font-semibold text-primary">Ready for Command</span>
           </span>
         </CardDescription>
@@ -140,8 +144,8 @@ export function AIAssistantCard() {
       <CardContent className="flex-grow flex flex-col">
         <Tabs defaultValue="route" className="flex-grow flex flex-col">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="route">Stellar Navigation</TabsTrigger>
-            <TabsTrigger value="advice">Galactic Facts</TabsTrigger>
+            <TabsTrigger value="route">Navigation Chat</TabsTrigger>
+            <TabsTrigger value="advice">Driving Advice</TabsTrigger>
           </TabsList>
 
           <TabsContent
@@ -233,12 +237,12 @@ export function AIAssistantCard() {
                   {routeLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Calculating Trajectory...
+                      Calculating Route...
                     </>
                   ) : (
                     <>
                       <Send className="mr-2 h-4 w-4" />
-                      Engage
+                      Find Route
                     </>
                   )}
                 </Button>
@@ -252,31 +256,31 @@ export function AIAssistantCard() {
           >
             <div className="space-y-4 text-center flex-grow flex flex-col justify-center">
               <p className="text-sm text-muted-foreground">
-                Get a random fascinating fact about a planet in our galaxy.
+                Get AI-powered driving advice based on current conditions.
               </p>
-              <Button onClick={handleGenerateFact} disabled={factLoading}>
-                {factLoading ? (
+              <Button onClick={handleGenerateAdvice} disabled={adviceLoading}>
+                {adviceLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Querying Star-Charts...
+                    Analyzing Data...
                   </>
                 ) : (
                   <>
                     <Sparkles className="mr-2 h-4 w-4" />
-                    Generate Fact
+                    Generate Advice
                   </>
                 )}
               </Button>
-              {factError && (
+              {adviceError && (
                 <Alert variant="destructive" className="text-left">
                   <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{factError}</AlertDescription>
+                  <AlertDescription>{adviceError}</AlertDescription>
                 </Alert>
               )}
-              {fact && (
+              {advice && (
                 <Alert className="text-left">
-                  <AlertTitle>Fact about {fact.planetName}</AlertTitle>
-                  <AlertDescription>{fact.fact}</AlertDescription>
+                  <AlertTitle>Driving Advice</AlertTitle>
+                  <AlertDescription>{advice.advice}</AlertDescription>
                 </Alert>
               )}
             </div>
