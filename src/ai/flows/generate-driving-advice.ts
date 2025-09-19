@@ -2,11 +2,8 @@
 'use server';
 
 /**
- * @fileOverview AI-powered driving advice based on real-time conditions.
- *
- * - generateDrivingAdvice - A function that generates driving advice.
- * - GenerateDrivingAdviceInput - The input type for the generateDrivingAdvice function.
- * - GenerateDrivingAdviceOutput - The return type for the generateDrivingAdvice function.
+ * @fileOverview This flow is now deprecated and will be removed in a future update.
+ * The functionality has been replaced by generate-planet-facts.
  */
 
 import {ai} from '@/ai/genkit';

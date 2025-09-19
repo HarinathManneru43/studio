@@ -1,9 +1,9 @@
 'use server';
 
 /**
- * @fileOverview AI co-pilot flow to suggest optimal routes based on real-time conditions.
+ * @fileOverview AI assistant flow to suggest interstellar routes.
  *
- * - suggestOptimalRoute - A function that suggests alternative routes.
+ * - suggestOptimalRoute - A function that suggests interstellar routes.
  * - SuggestOptimalRouteInput - The input type for the suggestOptimalRoute function.
  * - SuggestOptimalRouteOutput - The return type for the suggestOptimalRoute function.
  */
@@ -14,29 +14,30 @@ import {z} from 'zod';
 const SuggestOptimalRouteInputSchema = z.object({
   currentLocation: z
     .string()
-    .describe('The current location of the driver. E.g., "1600 Amphitheatre Parkway, Mountain View, CA".'),
+    .describe('The current star system of the user. E.g., "Solar System".'),
   destination: z
     .string()
-    .describe('The destination of the driver. E.g., "San Francisco, CA".'),
-  roadConditions: z
+
+    .describe('The destination star system. E.g., "Alpha Centauri".'),
+  celestialPhenomena: z
     .string()
-    .describe('A description of current road conditions, including closures, hazards, and construction zones.'),
-  trafficCongestion: z
+    .describe('A description of current celestial phenomena, like asteroid fields or supernovas.'),
+  shipStatus: z
     .string()
-    .describe('A description of current traffic congestion levels on different routes.'),
-  weatherConditions: z
+    .describe('A description of the user\'s ship status, like fuel level or hull integrity.'),
+  missionObjective: z
     .string()
-    .describe('A description of current weather conditions, including rain, snow, and ice.'),
+    .describe('The objective of the mission, e.g., "Exploration", "Cargo run", "Diplomacy".'),
 });
 export type SuggestOptimalRouteInput = z.infer<typeof SuggestOptimalRouteInputSchema>;
 
 const SuggestOptimalRouteOutputSchema = z.object({
   suggestedRoute: z
     .string()
-    .describe('A detailed description of the suggested optimal route, considering all input factors.'),
+    .describe('A detailed description of the suggested interstellar route, considering all input factors.'),
   reasoning: z
     .string()
-    .describe('The AI reasoning behind the route suggestion, explaining how it avoids delays and improves efficiency.'),
+    .describe('The AI reasoning behind the route suggestion, explaining how it avoids dangers and ensures mission success.'),
 });
 export type SuggestOptimalRouteOutput = z.infer<typeof SuggestOptimalRouteOutputSchema>;
 
@@ -48,17 +49,17 @@ const prompt = ai.definePrompt({
   name: 'suggestOptimalRoutePrompt',
   input: {schema: SuggestOptimalRouteInputSchema},
   output: {schema: SuggestOptimalRouteOutputSchema},
-  prompt: `You are an AI co-pilot providing optimal route suggestions to drivers.
+  prompt: `You are an AI Starship Navigator providing optimal interstellar route suggestions to pilots.
 
   Based on the current conditions, provide a suggested route and explain your reasoning.
 
   Current Location: {{{currentLocation}}}
   Destination: {{{destination}}}
-  Road Conditions: {{{roadConditions}}}
-  Traffic Congestion: {{{trafficCongestion}}}
-  Weather Conditions: {{{weatherConditions}}}
+  Known Celestial Phenomena: {{{celestialPhenomena}}}
+  Ship Status: {{{shipStatus}}}
+  Mission Objective: {{{missionObjective}}}
 
-  Suggest an optimal route that avoids delays and improves efficiency, and explain your reasoning.
+  Suggest an optimal route that ensures mission success and vessel safety, and explain your reasoning.
   `,
 });
 

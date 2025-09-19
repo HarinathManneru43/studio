@@ -1,4 +1,4 @@
-import { DriverCopilotCard } from '@/components/dashboard/driver-copilot-card';
+import { AIAssistantCard } from '@/components/dashboard/driver-copilot-card';
 import { EmergencyContactsCard } from '@/components/dashboard/emergency-contacts-card';
 import { FuelConsumptionCard } from '@/components/dashboard/fuel-consumption-card';
 import { RoadConditionsCard } from '@/components/dashboard/road-conditions-card';
@@ -17,7 +17,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div className="lg:col-span-2 xl:col-span-3">
-              <DriverCopilotCard />
+              <AIAssistantCard />
             </div>
             <div className="xl:col-span-1">
               <DrivingScoreCard />

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Bot, User, Send, Loader2, Navigation } from 'lucide-react';
+import { Bot, User, Send, Loader2, Sparkles } from 'lucide-react';
 
 import {
   Card,
@@ -24,17 +24,11 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import {
-  generateDrivingAdvice,
-  type GenerateDrivingAdviceOutput,
-} from '@/ai/flows/generate-driving-advice';
-import {
-  suggestOptimalRoute,
-  type SuggestOptimalRouteOutput,
-} from '@/ai/flows/suggest-optimal-route';
+import { generatePlanetFact, type GeneratePlanetFactOutput } from '@/ai/flows/generate-planet-facts';
+import { suggestOptimalRoute } from '@/ai/flows/suggest-optimal-route';
 import { ScrollArea } from '../ui/scroll-area';
 
-// --- Form Schema for Optimal Route ---
+// --- Form Schema for Interstellar Route ---
 const routeFormSchema = z.object({
   currentLocation: z.string().min(3, 'Current location is required.'),
   destination: z.string().min(3, 'Destination is required.'),
@@ -46,12 +40,12 @@ type ChatMessage = {
   message: string | React.ReactNode;
 };
 
-export function DriverCopilotCard() {
-  const [advice, setAdvice] = useState<GenerateDrivingAdviceOutput | null>(
+export function AIAssistantCard() {
+  const [fact, setFact] = useState<GeneratePlanetFactOutput | null>(
     null
   );
-  const [adviceLoading, setAdviceLoading] = useState(false);
-  const [adviceError, setAdviceError] = useState<string | null>(null);
+  const [factLoading, setFactLoading] = useState(false);
+  const [factError, setFactError] = useState<string | null>(null);
 
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
@@ -60,28 +54,25 @@ export function DriverCopilotCard() {
   const routeForm = useForm<RouteFormValues>({
     resolver: zodResolver(routeFormSchema),
     defaultValues: {
-      currentLocation: '',
+      currentLocation: 'Solar System',
       destination: '',
     },
   });
 
-  const handleGenerateAdvice = async () => {
-    setAdviceLoading(true);
-    setAdviceError(null);
-    setAdvice(null);
+  const handleGenerateFact = async () => {
+    setFactLoading(true);
+    setFactError(null);
+    setFact(null);
     try {
-      const result = await generateDrivingAdvice({
-        roadConditions: 'Wet roads, some construction zones',
-        weatherConditions: 'Light rain, moderate winds',
-        trafficConditions: 'Moderate',
-        driverStatus: 'Alert',
+      const result = await generatePlanetFact({
+        planetName: 'Jupiter',
       });
-      setAdvice(result);
+      setFact(result);
     } catch (error) {
-      setAdviceError('Failed to generate advice. Please try again.');
+      setFactError('Failed to generate fact. Please try again.');
       console.error(error);
     } finally {
-      setAdviceLoading(false);
+      setFactLoading(false);
     }
   };
 
@@ -99,9 +90,9 @@ export function DriverCopilotCard() {
     try {
       const result = await suggestOptimalRoute({
         ...data,
-        roadConditions: 'Wet roads, some construction zones',
-        trafficCongestion: 'Moderate traffic on I-5, heavy near downtown',
-        weatherConditions: 'Light rain',
+        celestialPhenomena: 'Solar flare activity near Alpha Centauri',
+        shipStatus: 'All systems nominal, 95% fuel',
+        missionObjective: 'Exploration',
       });
 
       const botMessage: ChatMessage = {
@@ -134,23 +125,23 @@ export function DriverCopilotCard() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-medium">
-            Driver & AI Co-pilot
+            AI Assistant
           </CardTitle>
           <Bot className="w-6 h-6 text-accent" />
         </div>
         <CardDescription className="flex items-center gap-2 pt-1">
           <User className="w-4 h-4" />
           <span>
-            Driver Status:{' '}
-            <span className="font-semibold text-primary">Alert</span>
+            Pilot Status:{' '}
+            <span className="font-semibold text-primary">Ready for Command</span>
           </span>
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col">
         <Tabs defaultValue="route" className="flex-grow flex flex-col">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="route">Navigation Chat</TabsTrigger>
-            <TabsTrigger value="advice">Driving Advice</TabsTrigger>
+            <TabsTrigger value="route">Stellar Navigation</TabsTrigger>
+            <TabsTrigger value="advice">Galactic Facts</TabsTrigger>
           </TabsList>
 
           <TabsContent
@@ -242,12 +233,12 @@ export function DriverCopilotCard() {
                   {routeLoading ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Finding Route...
+                      Calculating Trajectory...
                     </>
                   ) : (
                     <>
                       <Send className="mr-2 h-4 w-4" />
-                      Send
+                      Engage
                     </>
                   )}
                 </Button>
@@ -261,28 +252,31 @@ export function DriverCopilotCard() {
           >
             <div className="space-y-4 text-center flex-grow flex flex-col justify-center">
               <p className="text-sm text-muted-foreground">
-                Get real-time AI driving advice based on current conditions.
+                Get a random fascinating fact about a planet in our galaxy.
               </p>
-              <Button onClick={handleGenerateAdvice} disabled={adviceLoading}>
-                {adviceLoading ? (
+              <Button onClick={handleGenerateFact} disabled={factLoading}>
+                {factLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
+                    Querying Star-Charts...
                   </>
                 ) : (
-                  'Generate Advice'
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Generate Fact
+                  </>
                 )}
               </Button>
-              {adviceError && (
+              {factError && (
                 <Alert variant="destructive" className="text-left">
                   <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{adviceError}</AlertDescription>
+                  <AlertDescription>{factError}</AlertDescription>
                 </Alert>
               )}
-              {advice && (
+              {fact && (
                 <Alert className="text-left">
-                  <AlertTitle>Driving Advice</AlertTitle>
-                  <AlertDescription>{advice.advice}</AlertDescription>
+                  <AlertTitle>Fact about {fact.planetName}</AlertTitle>
+                  <AlertDescription>{fact.fact}</AlertDescription>
                 </Alert>
               )}
             </div>
