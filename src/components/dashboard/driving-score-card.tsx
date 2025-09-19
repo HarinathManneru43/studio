@@ -25,7 +25,7 @@ export function DrivingScoreCard() {
                     </div>
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-sm">
-                            <TrendingDown className="w-4 h-4 text-red-400" />
+                            <TrendingDown className="w-4 h-4 text-destructive" />
                             <span>Harsh Braking</span>
                         </div>
                         <span className="font-medium">2 events</span>
