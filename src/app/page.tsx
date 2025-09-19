@@ -1,4 +1,5 @@
 import { DriverCopilotCard } from '@/components/dashboard/driver-copilot-card';
+import { EmergencyContactsCard } from '@/components/dashboard/emergency-contacts-card';
 import { FuelConsumptionCard } from '@/components/dashboard/fuel-consumption-card';
 import { RoadConditionsCard } from '@/components/dashboard/road-conditions-card';
 import { TrafficCard } from '@/components/dashboard/traffic-card';
@@ -18,6 +19,9 @@ export default function Home() {
             <FuelConsumptionCard />
             <div className="lg:col-span-2">
               <DriverCopilotCard />
+            </div>
+            <div className="lg:col-span-3">
+              <EmergencyContactsCard />
             </div>
           </div>
         </div>

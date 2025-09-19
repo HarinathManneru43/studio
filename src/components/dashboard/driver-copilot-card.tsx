@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Bot, User, Send, Loader2 } from 'lucide-react';
+import { Bot, User, Send, Loader2, Navigation } from 'lucide-react';
 
 import {
   Card,
@@ -21,7 +21,6 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -33,6 +32,7 @@ import {
   suggestOptimalRoute,
   type SuggestOptimalRouteOutput,
 } from '@/ai/flows/suggest-optimal-route';
+import { ScrollArea } from '../ui/scroll-area';
 
 // --- Form Schema for Optimal Route ---
 const routeFormSchema = z.object({
@@ -41,6 +41,11 @@ const routeFormSchema = z.object({
 });
 type RouteFormValues = z.infer<typeof routeFormSchema>;
 
+type ChatMessage = {
+  sender: 'user' | 'bot';
+  message: string | React.ReactNode;
+};
+
 export function DriverCopilotCard() {
   const [advice, setAdvice] = useState<GenerateDrivingAdviceOutput | null>(
     null
@@ -48,9 +53,9 @@ export function DriverCopilotCard() {
   const [adviceLoading, setAdviceLoading] = useState(false);
   const [adviceError, setAdviceError] = useState<string | null>(null);
 
-  const [route, setRoute] = useState<SuggestOptimalRouteOutput | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
+  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
 
   const routeForm = useForm<RouteFormValues>({
     resolver: zodResolver(routeFormSchema),
@@ -83,7 +88,14 @@ export function DriverCopilotCard() {
   const handleSuggestRoute: SubmitHandler<RouteFormValues> = async (data) => {
     setRouteLoading(true);
     setRouteError(null);
-    setRoute(null);
+
+    const userMessage: ChatMessage = {
+      sender: 'user',
+      message: `From: ${data.currentLocation}, To: ${data.destination}`,
+    };
+    setChatHistory((prev) => [...prev, userMessage]);
+    routeForm.reset();
+
     try {
       const result = await suggestOptimalRoute({
         ...data,
@@ -91,10 +103,27 @@ export function DriverCopilotCard() {
         trafficCongestion: 'Moderate traffic on I-5, heavy near downtown',
         weatherConditions: 'Light rain',
       });
-      setRoute(result);
+
+      const botMessage: ChatMessage = {
+        sender: 'bot',
+        message: (
+          <div className="space-y-2">
+            <p className="font-semibold">Suggested Route:</p>
+            <p>{result.suggestedRoute}</p>
+            <p className="font-semibold mt-2">Reasoning:</p>
+            <p>{result.reasoning}</p>
+          </div>
+        ),
+      };
+      setChatHistory((prev) => [...prev, botMessage]);
     } catch (error) {
       setRouteError('Failed to suggest route. Please try again.');
       console.error(error);
+      const errorMessage: ChatMessage = {
+        sender: 'bot',
+        message: 'Sorry, I failed to suggest a route. Please try again.',
+      };
+      setChatHistory((prev) => [...prev, errorMessage]);
     } finally {
       setRouteLoading(false);
     }
@@ -118,11 +147,113 @@ export function DriverCopilotCard() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col">
-        <Tabs defaultValue="advice" className="flex-grow flex flex-col">
+        <Tabs defaultValue="route" className="flex-grow flex flex-col">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="advice">Get Advice</TabsTrigger>
-            <TabsTrigger value="route">Find Route</TabsTrigger>
+            <TabsTrigger value="route">Navigation Chat</TabsTrigger>
+            <TabsTrigger value="advice">Driving Advice</TabsTrigger>
           </TabsList>
+
+          <TabsContent
+            value="route"
+            className="flex-grow flex flex-col mt-4"
+          >
+            <ScrollArea className="flex-grow h-64 pr-4">
+              <div className="space-y-4">
+                {chatHistory.map((chat, index) => (
+                  <div
+                    key={index}
+                    className={`flex items-start gap-3 ${
+                      chat.sender === 'user' ? 'justify-end' : ''
+                    }`}
+                  >
+                    {chat.sender === 'bot' && (
+                      <Bot className="w-6 h-6 text-accent flex-shrink-0" />
+                    )}
+                    <div
+                      className={`rounded-lg px-4 py-2 text-sm ${
+                        chat.sender === 'user'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted'
+                      }`}
+                    >
+                      {chat.message}
+                    </div>
+                     {chat.sender === 'user' && (
+                      <User className="w-6 h-6 text-primary flex-shrink-0" />
+                    )}
+                  </div>
+                ))}
+                {routeLoading && (
+                  <div className="flex items-start gap-3">
+                     <Bot className="w-6 h-6 text-accent flex-shrink-0" />
+                     <div className='rounded-lg px-4 py-2 text-sm bg-muted'>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                     </div>
+                  </div>
+                )}
+                 {routeError && (
+                    <Alert variant="destructive" className="mt-4 text-left">
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{routeError}</AlertDescription>
+                    </Alert>
+                )}
+              </div>
+            </ScrollArea>
+             <Form {...routeForm}>
+              <form
+                onSubmit={routeForm.handleSubmit(handleSuggestRoute)}
+                className="mt-4 space-y-4"
+              >
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
+                <FormField
+                  control={routeForm.control}
+                  name="currentLocation"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          placeholder="Current Location"
+                          {...field}
+                          className="bg-muted"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={routeForm.control}
+                  name="destination"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          placeholder="Destination"
+                          {...field}
+                          className="bg-muted"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                </div>
+                <Button type="submit" className="w-full" disabled={routeLoading}>
+                  {routeLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Finding Route...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-4 w-4" />
+                      Send
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </TabsContent>
 
           <TabsContent
             value="advice"
@@ -155,81 +286,6 @@ export function DriverCopilotCard() {
                 </Alert>
               )}
             </div>
-          </TabsContent>
-
-          <TabsContent value="route" className="flex-grow mt-4 flex flex-col">
-            <Form {...routeForm}>
-              <form
-                onSubmit={routeForm.handleSubmit(handleSuggestRoute)}
-                className="space-y-4"
-              >
-                <FormField
-                  control={routeForm.control}
-                  name="currentLocation"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Current Location</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., 123 Main St, Anytown"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={routeForm.control}
-                  name="destination"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Destination</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g., 456 Oak Ave, Othertown"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full" disabled={routeLoading}>
-                  {routeLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Finding Route...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      Suggest Optimal Route
-                    </>
-                  )}
-                </Button>
-              </form>
-            </Form>
-
-            {routeError && (
-              <Alert variant="destructive" className="mt-4 text-left">
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{routeError}</AlertDescription>
-              </Alert>
-            )}
-
-            {route && (
-              <div className="mt-4 space-y-4 overflow-y-auto">
-                <Alert className="text-left">
-                  <AlertTitle>Suggested Route</AlertTitle>
-                  <AlertDescription>{route.suggestedRoute}</AlertDescription>
-                </Alert>
-                <Alert className="text-left" variant="default">
-                  <AlertTitle>Reasoning</AlertTitle>
-                  <AlertDescription>{route.reasoning}</AlertDescription>
-                </Alert>
-              </div>
-            )}
           </TabsContent>
         </Tabs>
       </CardContent>
