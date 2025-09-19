@@ -10,7 +10,7 @@ const healthMetrics = [
 
 export function VehicleHealthCard() {
     return (
-        <Card>
+        <Card className="h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-medium">Vehicle Health</CardTitle>
                 <ShieldCheck className="w-6 h-6 text-accent" />
