@@ -36,6 +36,7 @@ import Link from 'next/link';
 import { Home as HomeIcon, Settings, Shield, User, LifeBuoy, HelpCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
+import { useEffect } from 'react';
 
 const settingsSchema = z.object({
   theme: z.enum(['dark', 'light']),
@@ -74,6 +75,16 @@ export default function SettingsPage() {
       vehicleHealthAlerts: false,
     },
   });
+
+  const theme = form.watch('theme');
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  }, [theme]);
 
   const onSubmit: SubmitHandler<SettingsFormValues> = (data) => {
     console.log(data);
@@ -404,7 +415,3 @@ export default function SettingsPage() {
     </SidebarProvider>
   );
 }
-
-    
-
-    

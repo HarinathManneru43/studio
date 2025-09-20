@@ -14,6 +14,7 @@ import { RecentTripsCard } from '@/components/dashboard/recent-trips-card';
 import { EmergencyContactsCard } from '@/components/dashboard/emergency-contacts-card';
 import { NearbyServicesCard } from '@/components/dashboard/nearby-services-card';
 import { DriverStatusCard } from '@/components/dashboard/driver-status-card';
+import { Toaster } from '@/components/ui/toaster';
 
 
 export default function Home() {
@@ -109,6 +110,7 @@ export default function Home() {
                         </div>
                     </div>
                 </main>
+                <Toaster />
             </div>
         </SidebarInset>
     </SidebarProvider>
