@@ -168,7 +168,7 @@ export default function SettingsPage() {
                                 <FormControl>
                                     <SelectTrigger>
                                     <SelectValue placeholder="Select language" />
-                                    </Trigger>
+                                    </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
                                     <SelectItem value="en">English</SelectItem>
