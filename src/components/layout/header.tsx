@@ -1,4 +1,4 @@
-import { Settings, Shield } from 'lucide-react';
+import { Settings, Shield, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { SidebarTrigger } from '../ui/sidebar';
@@ -16,7 +16,11 @@ export function Header() {
                 <span className="font-bold inline-block">Novora</span>
             </Link>
         </div>
-        <div className="flex flex-1 items-center justify-end">
+        <div className="flex flex-1 items-center justify-end gap-2">
+          <Button variant="destructive" size="sm">
+            <AlertTriangle className="h-4 w-4 mr-2" />
+            SOS
+          </Button>
           <Link href="/settings">
             <Button variant="ghost" size="icon">
               <Settings className="h-5 w-5" />
