@@ -12,6 +12,7 @@ import { FuelConsumptionCard } from '@/components/dashboard/fuel-consumption-car
 import { VehicleHealthCard } from '@/components/dashboard/vehicle-health-card';
 import { RecentTripsCard } from '@/components/dashboard/recent-trips-card';
 import { EmergencyContactsCard } from '@/components/dashboard/emergency-contacts-card';
+import { NearbyServicesCard } from '@/components/dashboard/nearby-services-card';
 
 
 export default function Home() {
@@ -56,17 +57,20 @@ export default function Home() {
                                 <DrivingScoreCard />
                                 <FuelConsumptionCard />
                             </div>
-                            <div className="lg:col-span-12">
-                                <VehicleHealthCard />
-                            </div>
-                             <div className="lg:col-span-4">
+                             <div className="lg:col-span-3">
                                 <WeatherCard />
                             </div>
-                            <div className="lg:col-span-4">
+                            <div className="lg:col-span-3">
                                 <RoadConditionsCard />
                             </div>
-                            <div className="lg:col-span-4">
+                            <div className="lg:col-span-3">
                                 <TrafficCard />
+                            </div>
+                            <div className="lg:col-span-3">
+                                <NearbyServicesCard />
+                            </div>
+                            <div className="lg:col-span-12">
+                                <VehicleHealthCard />
                             </div>
                              <div className="lg:col-span-12">
                                 <RecentTripsCard />

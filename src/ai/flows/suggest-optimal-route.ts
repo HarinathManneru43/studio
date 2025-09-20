@@ -26,7 +26,7 @@ const SuggestOptimalRouteInputSchema = z.object({
     .describe('A description of the weather, e.g., "rainy", "sunny", "snowy".'),
   missionObjective: z
     .string()
-    .describe('The objective of the trip, e.g., "scenic route", "fastest route", "avoid tolls".'),
+    .describe('The objective of the trip, e.g., "scenic route", "fastest route", "avoid tolls", "safest route".'),
 });
 export type SuggestOptimalRouteInput = z.infer<typeof SuggestOptimalRouteInputSchema>;
 
@@ -36,7 +36,7 @@ const SuggestOptimalRouteOutputSchema = z.object({
     .describe('A detailed description of the suggested driving route, including major roads and turns.'),
   reasoning: z
     .string()
-    .describe('The AI reasoning behind the route suggestion, explaining how it considers traffic, weather, and objectives.'),
+    .describe('The AI reasoning behind the route suggestion, explaining how it considers traffic, weather, safety, and objectives.'),
 });
 export type SuggestOptimalRouteOutput = z.infer<typeof SuggestOptimalRouteOutputSchema>;
 
@@ -50,6 +50,8 @@ const prompt = ai.definePrompt({
   output: {schema: SuggestOptimalRouteOutputSchema},
   prompt: `You are an AI Co-pilot providing optimal driving route suggestions to drivers.
 
+  Your primary goal is to provide the safest route possible, while also considering the user's mission objective.
+
   Based on the current conditions, provide a suggested route and explain your reasoning.
 
   Current Location: {{{currentLocation}}}
@@ -58,7 +60,7 @@ const prompt = ai.definePrompt({
   Current Weather: {{{weatherConditions}}}
   Trip Objective: {{{missionObjective}}}
 
-  Suggest an optimal route that considers all factors. Be descriptive in the route suggestion, mentioning key highways or streets.
+  Suggest an optimal and safe route that considers all factors. Be descriptive in the route suggestion, mentioning key highways or streets.
   `,
 });
 
