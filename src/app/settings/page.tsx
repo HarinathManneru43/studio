@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/form';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Home as HomeIcon, Settings, Shield, User } from 'lucide-react';
+import { Home as HomeIcon, Settings, Shield, User, LifeBuoy, HelpCircle } from 'lucide-react';
 
 const settingsSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -77,6 +77,14 @@ export default function SettingsPage() {
             <SidebarContent>
                 <SidebarMenu>
                     <SidebarMenuItem>
+                         <Link href="/settings">
+                            <SidebarMenuButton>
+                                <User />
+                                Profile
+                            </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
                         <Link href="/">
                             <SidebarMenuButton>
                                 <HomeIcon />
@@ -85,10 +93,18 @@ export default function SettingsPage() {
                         </Link>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                         <Link href="/settings">
+                        <Link href="/help">
                             <SidebarMenuButton>
-                                <User />
-                                Profile
+                                <LifeBuoy />
+                                Help & Support
+                            </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <Link href="/faq">
+                            <SidebarMenuButton>
+                                <HelpCircle />
+                                FAQ
                             </SidebarMenuButton>
                         </Link>
                     </SidebarMenuItem>

@@ -1,7 +1,7 @@
 
 import { Header } from '@/components/layout/header';
 import { SidebarProvider, Sidebar, SidebarInset, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Home as HomeIcon, Settings, Shield, User } from 'lucide-react';
+import { Home as HomeIcon, Settings, Shield, User, LifeBuoy, HelpCircle } from 'lucide-react';
 import Link from 'next/link';
 import { AIAssistantCard } from '@/components/dashboard/driver-copilot-card';
 import { WeatherCard } from '@/components/dashboard/weather-card';
@@ -29,16 +29,32 @@ export default function Home() {
             <SidebarContent>
                 <SidebarMenu>
                     <SidebarMenuItem>
+                         <Link href="/settings">
+                            <SidebarMenuButton>
+                                <User />
+                                Profile
+                            </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
                         <SidebarMenuButton href="/" isActive>
                             <HomeIcon />
                             Dashboard
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                         <Link href="/settings">
+                        <Link href="/help">
                             <SidebarMenuButton>
-                                <User />
-                                Profile
+                                <LifeBuoy />
+                                Help & Support
+                            </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <Link href="/faq">
+                            <SidebarMenuButton>
+                                <HelpCircle />
+                                FAQ
                             </SidebarMenuButton>
                         </Link>
                     </SidebarMenuItem>
