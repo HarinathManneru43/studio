@@ -5,7 +5,7 @@ import { Phone, ShieldAlert, LifeBuoy, Ambulance, User, Building } from 'lucide-
 const emergencyContacts = [
   { name: 'National Emergency', number: '112', icon: <ShieldAlert className="w-6 h-6 text-destructive" /> },
   { name: 'NHAI', number: '1033', icon: <Building className="w-6 h-6 text-primary" /> },
-  { name: 'Ambulance', number: '102', icon: <Ambulance className="w-6 h-6 text-destructive" /> },
+  { name: 'Ambulance', number: '108', icon: <Ambulance className="w-6 h-6 text-destructive" /> },
   { name: 'Relative', number: '1-800-555-1234', icon: <User className="w-6 h-6 text-primary" /> },
 ];
 

@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/form';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Home as HomeIcon, Settings, Shield } from 'lucide-react';
+import { Home as HomeIcon, Settings, Shield, User } from 'lucide-react';
 
 const settingsSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -81,6 +81,14 @@ export default function SettingsPage() {
                             <SidebarMenuButton>
                                 <HomeIcon />
                                 Dashboard
+                            </SidebarMenuButton>
+                        </Link>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                         <Link href="/settings">
+                            <SidebarMenuButton>
+                                <User />
+                                Profile
                             </SidebarMenuButton>
                         </Link>
                     </SidebarMenuItem>
@@ -168,7 +176,7 @@ export default function SettingsPage() {
                                 <FormControl>
                                     <SelectTrigger>
                                     <SelectValue placeholder="Select language" />
-                                    </SelectTrigger>
+                                    </Trigger>
                                 </FormControl>
                                 <SelectContent>
                                     <SelectItem value="en">English</SelectItem>
