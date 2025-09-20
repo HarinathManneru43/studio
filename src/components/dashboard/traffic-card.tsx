@@ -10,9 +10,9 @@ export function TrafficCard() {
         <Car className="w-5 h-5 text-primary" />
       </CardHeader>
       <CardContent>
-        <div className="text-4xl font-bold">Heavy</div>
+        <div className="text-4xl font-bold">Light</div>
         <p className="text-xs text-muted-foreground">
-          Delays on major routes
+          Minimal delays expected
         </p>
       </CardContent>
     </Card>

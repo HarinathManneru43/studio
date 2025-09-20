@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Sun, Wind, CloudRain } from 'lucide-react';
+import { Sun } from 'lucide-react';
 
 export function WeatherCard() {
   return (
@@ -9,26 +9,10 @@ export function WeatherCard() {
         <Sun className="w-5 h-5 text-primary" />
       </CardHeader>
       <CardContent>
-        <div className="text-4xl font-bold">72°F</div>
+        <div className="text-4xl font-bold">75°F</div>
         <p className="text-xs text-muted-foreground">
-          Partly cloudy
+          Sunny & Clear
         </p>
-        <div className="mt-4 space-y-2">
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
-              <Wind className="w-3 h-3 text-muted-foreground" />
-              <span>Wind</span>
-            </div>
-            <span className="font-medium">10 mph</span>
-          </div>
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
-              <CloudRain className="w-3 h-3 text-muted-foreground" />
-              <span>Precip.</span>
-            </div>
-            <span className="font-medium">20%</span>
-          </div>
-        </div>
       </CardContent>
     </Card>
   );
