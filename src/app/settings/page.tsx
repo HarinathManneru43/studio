@@ -34,12 +34,20 @@ import {
 import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { Home as HomeIcon, Settings, Shield, User, LifeBuoy, HelpCircle } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
 
 const settingsSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Invalid email address'),
   theme: z.enum(['dark', 'light']),
   language: z.enum(['en', 'es', 'fr']),
+  vehicleMake: z.string().optional(),
+  vehicleModel: z.string().optional(),
+  vehicleYear: z.coerce.number().optional(),
+  speedingAlerts: z.boolean().default(true),
+  harshBrakingAlerts: z.boolean().default(true),
+  vehicleHealthAlerts: z.boolean().default(false),
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -54,6 +62,12 @@ export default function SettingsPage() {
       email: 'john@example.com',
       theme: 'dark',
       language: 'en',
+      vehicleMake: 'Tesla',
+      vehicleModel: 'Model 3',
+      vehicleYear: 2023,
+      speedingAlerts: true,
+      harshBrakingAlerts: true,
+      vehicleHealthAlerts: false,
     },
   });
 
@@ -131,80 +145,199 @@ export default function SettingsPage() {
                     </CardHeader>
                     <CardContent>
                     <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                        <FormField
-                            control={form.control}
-                            name="name"
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Name</FormLabel>
-                                <FormControl>
-                                <Input placeholder="Your Name" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                            <div>
+                                <h3 className="text-lg font-medium mb-4">User Profile</h3>
+                                <div className="space-y-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="name"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Name</FormLabel>
+                                            <FormControl>
+                                            <Input placeholder="Your Name" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
 
-                        <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Email</FormLabel>
-                                <FormControl>
-                                <Input type="email" placeholder="your@email.com" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
+                                    <FormField
+                                        control={form.control}
+                                        name="email"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Email</FormLabel>
+                                            <FormControl>
+                                            <Input type="email" placeholder="your@email.com" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
+                                </div>
+                            </div>
+                            
+                            <Separator />
 
-                        <FormField
-                            control={form.control}
-                            name="theme"
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Theme</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                    <SelectTrigger>
-                                    <SelectValue placeholder="Select theme" />
-                                    </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                    <SelectItem value="dark">Dark</SelectItem>
-                                    <SelectItem value="light">Light</SelectItem>
-                                </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
+                            <div>
+                                <h3 className="text-lg font-medium mb-4">Appearance</h3>
+                                 <div className="space-y-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="theme"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Theme</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                            <FormControl>
+                                                <SelectTrigger>
+                                                <SelectValue placeholder="Select theme" />
+                                                </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                                <SelectItem value="dark">Dark</SelectItem>
+                                                <SelectItem value="light">Light</SelectItem>
+                                            </SelectContent>
+                                            </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
 
-                        <FormField
-                            control={form.control}
-                            name="language"
-                            render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Language</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                    <SelectTrigger>
-                                    <SelectValue placeholder="Select language" />
-                                    </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                    <SelectItem value="en">English</SelectItem>
-                                    <SelectItem value="es">Español</SelectItem>
-                                    <SelectItem value="fr">Français</SelectItem>
-                                </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                            )}
-                        />
-                        <Button type="submit">Save Changes</Button>
+                                    <FormField
+                                        control={form.control}
+                                        name="language"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Language</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                            <FormControl>
+                                                <SelectTrigger>
+                                                <SelectValue placeholder="Select language" />
+                                                </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                                <SelectItem value="en">English</SelectItem>
+                                                <SelectItem value="es">Español</SelectItem>
+                                                <SelectItem value="fr">Français</SelectItem>
+                                            </SelectContent>
+                                            </Select>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
+                                 </div>
+                            </div>
+                           
+                           <Separator />
+                           
+                            <div>
+                                <h3 className="text-lg font-medium mb-4">Vehicle</h3>
+                                <div className="space-y-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="vehicleMake"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Make</FormLabel>
+                                            <FormControl>
+                                            <Input placeholder="e.g. Tesla" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
+                                     <FormField
+                                        control={form.control}
+                                        name="vehicleModel"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Model</FormLabel>
+                                            <FormControl>
+                                            <Input placeholder="e.g. Model 3" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
+                                     <FormField
+                                        control={form.control}
+                                        name="vehicleYear"
+                                        render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Year</FormLabel>
+                                            <FormControl>
+                                            <Input type="number" placeholder="e.g. 2023" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                        )}
+                                    />
+                                </div>
+                            </div>
+
+                             <Separator />
+
+                            <div>
+                                <h3 className="text-lg font-medium mb-4">Notifications</h3>
+                                <div className="space-y-4">
+                                    <FormField
+                                        control={form.control}
+                                        name="speedingAlerts"
+                                        render={({ field }) => (
+                                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                                                <div className="space-y-0.5">
+                                                    <FormLabel>Speeding Alerts</FormLabel>
+                                                </div>
+                                                <FormControl>
+                                                    <Switch
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="harshBrakingAlerts"
+                                        render={({ field }) => (
+                                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                                                <div className="space-y-0.5">
+                                                    <FormLabel>Harsh Braking Alerts</FormLabel>
+                                                </div>
+                                                <FormControl>
+                                                    <Switch
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="vehicleHealthAlerts"
+                                        render={({ field }) => (
+                                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                                                <div className="space-y-0.5">
+                                                    <FormLabel>Vehicle Health Alerts</FormLabel>
+                                                </div>
+                                                <FormControl>
+                                                    <Switch
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                            </div>
+                        
+                            <Button type="submit">Save Changes</Button>
                         </form>
                     </Form>
                     </CardContent>
@@ -217,3 +350,5 @@ export default function SettingsPage() {
     </SidebarProvider>
   );
 }
+
+    
