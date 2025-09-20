@@ -38,10 +38,12 @@ import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 
 const settingsSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Invalid email address'),
   theme: z.enum(['dark', 'light']),
   language: z.enum(['en', 'es', 'fr']),
+  routePreference: z.enum(['fastest', 'scenic', 'eco']),
+  units: z.enum(['miles', 'kilometers']),
+  avoidTolls: z.boolean().default(false),
+  avoidHighways: z.boolean().default(false),
   vehicleMake: z.string().optional(),
   vehicleModel: z.string().optional(),
   vehicleYear: z.coerce.number().optional(),
@@ -58,10 +60,12 @@ export default function SettingsPage() {
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsSchema),
     defaultValues: {
-      name: 'John Doe',
-      email: 'john@example.com',
       theme: 'dark',
       language: 'en',
+      routePreference: 'fastest',
+      units: 'miles',
+      avoidTolls: false,
+      avoidHighways: false,
       vehicleMake: 'Tesla',
       vehicleModel: 'Model 3',
       vehicleYear: 2023,
@@ -147,38 +151,88 @@ export default function SettingsPage() {
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                             <div>
-                                <h3 className="text-lg font-medium mb-4">User Profile</h3>
+                                <h3 className="text-lg font-medium mb-4">Driving Preferences</h3>
                                 <div className="space-y-4">
-                                    <FormField
+                                     <FormField
                                         control={form.control}
-                                        name="name"
+                                        name="routePreference"
                                         render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Name</FormLabel>
+                                            <FormLabel>Route Preference</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                            <Input placeholder="Your Name" {...field} />
+                                                <SelectTrigger>
+                                                <SelectValue placeholder="Select route preference" />
+                                                </SelectTrigger>
                                             </FormControl>
+                                            <SelectContent>
+                                                <SelectItem value="fastest">Fastest</SelectItem>
+                                                <SelectItem value="scenic">Most Scenic</SelectItem>
+                                                <SelectItem value="eco">Eco-Friendly</SelectItem>
+                                            </SelectContent>
+                                            </Select>
                                             <FormMessage />
                                         </FormItem>
                                         )}
                                     />
-
                                     <FormField
                                         control={form.control}
-                                        name="email"
+                                        name="units"
                                         render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Email</FormLabel>
+                                            <FormLabel>Units</FormLabel>
+                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                            <Input type="email" placeholder="your@email.com" {...field} />
+                                                <SelectTrigger>
+                                                <SelectValue placeholder="Select units" />
+                                                </SelectTrigger>
                                             </FormControl>
+                                            <SelectContent>
+                                                <SelectItem value="miles">Miles</SelectItem>
+                                                <SelectItem value="kilometers">Kilometers</SelectItem>
+                                            </SelectContent>
+                                            </Select>
                                             <FormMessage />
                                         </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="avoidTolls"
+                                        render={({ field }) => (
+                                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                                                <div className="space-y-0.5">
+                                                    <FormLabel>Avoid Tolls</FormLabel>
+                                                </div>
+                                                <FormControl>
+                                                    <Switch
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name="avoidHighways"
+                                        render={({ field }) => (
+                                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                                                <div className="space-y-0.5">
+                                                    <FormLabel>Avoid Highways</FormLabel>
+                                                </div>
+                                                <FormControl>
+                                                    <Switch
+                                                    checked={field.value}
+                                                    onCheckedChange={field.onChange}
+                                                    />
+                                                </FormControl>
+                                            </FormItem>
                                         )}
                                     />
                                 </div>
                             </div>
-                            
+
                             <Separator />
 
                             <div>
@@ -350,5 +404,7 @@ export default function SettingsPage() {
     </SidebarProvider>
   );
 }
+
+    
 
     
